@@ -1,0 +1,148 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors">
+    <meta name="generator" content="Hugo 0.104.2">
+    <title>Roles Setup</title>
+
+    <style>
+        .bd-placeholder-img {
+            font-size: 1.125rem;
+            text-anchor: middle;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            user-select: none;
+        }
+
+        @media (min-width: 768px) {
+            .bd-placeholder-img-lg {
+                font-size: 3.5rem;
+            }
+        }
+
+        .b-example-divider {
+            height: 3rem;
+            background-color: rgba(0, 0, 0, .1);
+            border: solid rgba(0, 0, 0, .15);
+            border-width: 1px 0;
+            box-shadow: inset 0 .5em 1.5em rgba(0, 0, 0, .1), inset 0 .125em .5em rgba(0, 0, 0, .15);
+        }
+
+        .b-example-vr {
+            flex-shrink: 0;
+            width: 1.5rem;
+            height: 100vh;
+        }
+
+        .bi {
+            vertical-align: -.125em;
+            fill: currentColor;
+        }
+
+        .nav-scroller {
+            position: relative;
+            z-index: 2;
+            height: 2.75rem;
+            overflow-y: hidden;
+        }
+
+        .nav-scroller .nav {
+            display: flex;
+            flex-wrap: nowrap;
+            padding-bottom: 1rem;
+            margin-top: -1px;
+            overflow-x: auto;
+            text-align: center;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+    <div class="container-fluid">
+        <div class="row g-5">
+            <div class="col-md-7 col-lg-8">
+                <h4 class="mb-3">Role Setup</h4>
+                <form class="needs-validation" novalidate [formGroup]="roleForm" (ngSubmit)="save()">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="country" class="form-label">Company</label>
+                            <select class="form-select" formControlName="dbName" (change)="getRolesByCompany($event)">
+                                <option value="{{company.dbName}}" *ngFor="let company of companies;let i = index"
+                                    [selected]="i === 1">{{company.dbName}}</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Please select a valid company.
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="firstName" class="form-label">Role Name</label>
+                            <input type="text" class="form-control" id="firstName" placeholder="" value=""
+                                formControlName="roleName" required>
+                            <div class="invalid-feedback">
+                                valid role name is required.
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <label for="lastName" class="form-label">User Code (SAP)</label>
+                            <input type="text" class="form-control" id="lastName" placeholder="" value=""
+                                formControlName="userCode" required>
+                            <div class="invalid-feedback">
+                                valid user code is required.
+                            </div>
+                        </div>
+
+                    </div>
+                    <hr class="my-2" />
+                    <!-- <button class="w-100 btn btn-primary btn-md" type="submit" [disabled]="roleForm.invalid">Save</button> -->
+                    <button class="w-100 btn btn-primary btn-md" type="submit">Save</button>
+                </form>
+                <div class="row mt-3">
+                    <table class="table table-bordered table-sm">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <!-- <th width="75px">Role ID</th> -->
+                                <th width="75px">Role Name</th>
+                                <th width="75px">Company name</th>
+                                <!-- <th width="5%">Default</th> -->
+                                <!-- <th width="5%">Action</th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let role of roles">
+                                <!-- <td class="p-6">{{role.roleId}}</td> -->
+                                <td class="p-6">{{role.roleName}}</td>
+                                <td class="p-6">{{role.sapUserDbName}}</td>
+                                <!-- <td class="p-6">{{role.isDefault}}</td> -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (() => {
+            'use strict'
+            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+            const forms = document.querySelectorAll('.needs-validation')
+
+            // Loop over them and prevent submission
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+</body>

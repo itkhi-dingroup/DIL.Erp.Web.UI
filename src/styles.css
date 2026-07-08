@@ -1,0 +1,18 @@
+/* using at form level decrease all labels font size */
+.smallFontSize {
+   font-size:smaller;
+    font-family: 'Segoe UI Semibold', Tahoma, Geneva, Verdana, sans-serif;    
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.extraSmallFontSize {
+    font-size:smaller;        
+    font-family: 'Segoe UI Semibold', 'Segoe UI', Tahoma, Verdana, sans-serif;
+    color: brown;
+}
+
+/* USEFUL STYLES */
+/* style="font-size: x-small;" */
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

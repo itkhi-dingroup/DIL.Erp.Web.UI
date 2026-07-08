@@ -1,0 +1,122 @@
+<p class="text-center fs-3" [ngClass]="isAccountCreated ? 'text-success pb-1' : 'text-danger pb-1'">{{displayMsg}}</p>
+
+<form [formGroup]="registerForm" (ngSubmit)="registerUser()" class="border p-3 rounded-3">
+    <div class="row g-0">
+        <div class="col text-center p-2 mb-3 bg-primary">
+            <span class="fs-3">Register</span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col mb-3">
+            <label for="firstName" class="form-label">First Name</label>
+            <input formControlName="firstName" type="text" class="form-control" id="firstName">
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.firstName.errors?.['required'] && (registerForm.controls.firstName.touched || registerForm.controls.firstName.dirty)">
+                First Name is required.
+            </div>
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.firstName.errors?.['minlength'] && (registerForm.controls.firstName.touched || registerForm.controls.firstName.dirty)">
+                First Name is too short.
+            </div>
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.firstName.errors?.['pattern'] && (registerForm.controls.firstName.touched || registerForm.controls.firstName.dirty)">
+                First Name should start with alphabet.
+            </div>
+        </div>
+        <div class="col mb-3">
+            <label for="lastName" class="form-label">Last Name</label>
+            <input formControlName="lastName" type="text" class="form-control" id="lastName">
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.lastName.errors?.['required'] && (registerForm.controls.lastName.touched || registerForm.controls.lastName.dirty)">
+                Last Name is required.
+            </div>
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.lastName.errors?.['minlength'] && (registerForm.controls.lastName.touched || registerForm.controls.lastName.dirty)">
+                Last Name is too short.
+            </div>
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.lastName.errors?.['pattern'] && (registerForm.controls.lastName.touched || registerForm.controls.lastName.dirty)">
+                Last Name should start with alphabet.
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input formControlName="username" type="text" class="form-control" id="username">
+            
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.password.errors?.['required'] && (registerForm.controls.password.touched || registerForm.controls.password.dirty)">
+                Username is required.
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input formControlName="password" type="password" class="form-control" id="password">
+
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.password.errors?.['required'] && (registerForm.controls.password.touched || registerForm.controls.password.dirty)">
+                Password is required.
+            </div>
+        </div>
+        <div class="col mb-3">
+            <label for="confirmPassword" class="form-label">Confirm Password</label>
+            <input formControlName="confirmPassword" type="password" class="form-control" id="confirmPassword">
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.password !== registerForm.controls.confirmPassword && registerForm.controls.password.errors?.['required'] && (registerForm.controls.password.touched || registerForm.controls.password.dirty)">
+                Confirm password is not valid.
+            </div>
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.confirmPassword.errors?.['required'] && (registerForm.controls.confirmPassword.touched || registerForm.controls.confirmPassword.dirty)">
+                Confirm password is required.
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col mb-3">
+            <label for="role" class="form-label">Role</label>
+            <div class="input-group flex-nowrap">
+                <select formControlName="role" class="dd-control" (change)="changeSelectedRole($event)">
+                    <option value="{{role.roleId}}" *ngFor="let role of roles;let i = index" [selected]="i === 1">
+                        {{role.sapUserDbName + '==> ' + role.roleName + ' ==> ' + role.sapUserCode}}</option>
+                </select>
+                <button class="btn btn-outline-secondary" type="button" id="button-addon2"
+                    (click)="assignRole()">Assign</button>
+            </div>
+
+            <div class="form-text text-danger"
+                *ngIf="registerForm.controls.role.errors?.['required'] && (registerForm.controls.role.touched || registerForm.controls.role.dirty)">
+                Selected Role is not valid!
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <table class="table table-bordered table-sm">
+            <thead class="bg-dark text-white">
+                <tr>
+                    <th width="75px">Role</th>
+                    <th width="5%">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let role of assignedRoles; let i = index;">
+                    <td class="p-6">{{role.roleName}}</td>
+                    <td style="width: 25%">
+                        <a class="btn btn-danger btn-sm" [id]="role.roleId" (click)="removeAssignedRole(i)">Remove</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="row mt-3">
+        <div class="col-6 offset-3">
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </div>
+    </div>
+</form>

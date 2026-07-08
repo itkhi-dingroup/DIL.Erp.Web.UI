@@ -1,0 +1,555 @@
+ const observable = new Observable((subscriber) => {
+      subscriber.next('test')
+    })
+
+    observable.subscribe({
+      next: (value) => {
+        console.log(value)
+      },
+      complete: () => {
+        console.log('compelte called')
+      },
+      error: (err) => {
+        console.log(err)
+      }
+    });
+
+
+// "start": "ng serve --ssl --ssl-key .\\certs\\cert.key --ssl-cert .\\certs\\cert.crt"
+
+
+
+
+
+
+
+    <!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>DIL Erp WebUI</title>
+  <base href="/dilerpui">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body class="mat-typography">
+  <app-root></app-root>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function openNav() {
+    document.getElementById("mySidebar").style.width = "250px";
+    document.getElementById("main").style.marginLeft = "250px";
+  }
+
+  function toggleNav() {    
+    if (document.getElementById("mySidebar").style.width === "") {
+      console.log("Open Nav");
+      openNav();
+    }
+    else {
+      console.log("Close Nav");
+      closeNav();
+    }
+  }
+
+  function closeNav() {
+    document.getElementById("mySidebar").style.width = "0";
+    document.getElementById("main").style.marginLeft = "0";
+  }
+</script>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <base href="/dilerpui">
+  <title>DIL Erp WebUI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- Link Styles -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">  -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="csidebar">
+    <div class="logo_details">
+      <i class="bi bi-app-indicator icon"></i>
+      <div class="logo_name">DIL ERP</div>
+      <i class="bi bi-list" id="btn"></i>
+    </div>
+    <ul class="nav-list">
+      <li>
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Search...">
+        <span class="tooltip">Search</span>
+      </li>
+      <li>
+        <a href="#">
+          <!-- <i class="bx bx-grid-alt"></i> -->
+          <i class="bi bi-graph-up-arrow"></i>
+          <span class="link_name">Dashboard</span>
+        </a>
+        <span class="tooltip">Dashboard</span>
+      </li>
+      <li>
+        <a href="/purchaseorders">
+          <i class="bi bi-cart-alt"></i>
+          <span class="link_name">Purchase Order</span>
+        </a>
+        <span class="tooltip">Purchase Order</span>
+      </li>
+      <!-- <li>
+        <a href="#">
+          <i class="bx bx-chat"></i>
+          <span class="link_name">Message</span>
+        </a>
+        <span class="tooltip">Message</span>
+      </li>
+      <li>
+        <a href="#">
+          <i class="bx bx-pie-chart-alt-2"></i>
+          <span class="link_name">Analytics</span>
+        </a>
+        <span class="tooltip">Analytics</span>
+      </li>
+      <li>
+        <a href="#">
+          <i class="bx bx-folder"></i>
+          <span class="link_name">File Manger</span>
+        </a>
+        <span class="tooltip">File Manger</span>
+      </li> -->
+      <li>
+        <a href="#">
+          <i class="bi bi-user"></i>
+          <span class="link_name">User Registration</span>
+        </a>
+        <span class="tooltip">User Registration</span>
+      </li>
+      <!-- <li>
+        <a href="#">
+          <i class="bx bx-cog"></i>
+          <span class="link_name">Settings</span>
+        </a>
+        <span class="tooltip">Settings</span>
+      </li> -->
+      <li class="profile">
+        <div class="profile_details">
+          <img src="profile.jpeg" alt="profile image">
+          <div class="profile_content">
+            <div class="name">Anna Jhon</div>
+            <div class="designation">Admin</div>
+          </div>
+        </div>
+        <i class="bi bi-log-out" id="log_out"></i>
+      </li>
+    </ul>
+  </div>
+  <section class="home-section">
+    <div class="text"><app-root></app-root></div>
+  </section>
+
+  <!-- Scripts -->
+  <!-- <script src="script.js"></script> -->
+  <script>
+    window.onload = function () {
+      const sidebar = document.querySelector(".csidebar");
+      const closeBtn = document.querySelector("#btn");
+      const searchBtn = document.querySelector(".bi-search")
+
+      closeBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("open")
+        menuBtnChange()
+      })
+
+      searchBtn.addEventListener("click", function () {
+        sidebar.classList.toggle("open")
+        menuBtnChange()
+      })
+
+      function menuBtnChange() {
+        if (sidebar.classList.contains("open")) {
+          closeBtn.classList.replace("bi-menu", "bi-menu-alt-right")
+        } else {
+          closeBtn.classList.replace("bi-menu-alt-right", "bi-menu")
+        }
+      }
+    }
+  </script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*SIDE BAR AND NAV STYLES START*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+:root {
+  --color-default: #004f83;
+  --color-second: #0067ac;
+  --color-white: #fff;
+  --color-body: #e4e9f7;
+  --color-light: #e0e0e0;
+}
+
+
+* {
+  padding: 0%;
+  margin: 0%;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.csidebar {
+  min-height: 100vh;
+  width: 78px;
+  padding: 6px 14px;
+  z-index: 99;
+  background-color: var(--color-default);
+  transition: all .5s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.csidebar.open {
+  width: 250px;
+}
+
+.csidebar .logo_details {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.csidebar .logo_details .icon {
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+
+
+.csidebar .logo_details .logo_name {
+  color: var(--color-white);
+  font-size: 22px;
+  font-weight: 600;
+  opacity: 0;
+  transition: all .5s ease;
+}
+
+.csidebar.open .logo_details .icon,
+.csidebar.open .logo_details .logo_name {
+  opacity: 1;
+}
+
+.csidebar .logo_details #btn {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  font-size: 25px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .5s ease;
+}
+
+.csidebar.open .logo_details #btn {
+  text-align: right;
+}
+
+.csidebar i {
+  color: var(--color-white);
+  height: 60px;
+  line-height: 60px;
+  min-width: 50px;
+  font-size: 25px;
+  text-align: center;
+}
+
+.csidebar .nav-list {
+  margin-top: 20px;
+  height: 100%;
+  padding-left: 2px;
+}
+
+.csidebar li {
+  position: relative;
+  margin: 8px 0;
+  list-style: none;
+}
+
+.csidebar li .tooltip {
+  position: absolute;
+  top: -20px;
+  left: calc(100% + 15px);
+  z-index: 3;
+  background-color: var(--color-white);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: 400;
+  border-radius: 5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.csidebar li:hover .tooltip {
+  opacity: 1;
+  pointer-events: auto;
+  transition: all 0.4s ease;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.csidebar.open li .tooltip {
+  display: none;
+}
+
+.csidebar input {
+  font-size: 15px;
+  color: var(--color-white);
+  font-weight: 400;
+  outline: none;
+  height: 35px;
+  width: 35px;
+  border: none;
+  border-radius: 5px;
+  /* background-color: var(--color-second); */
+  transition: all .5s ease;
+}
+
+.csidebar input::placeholder {
+  color: var(--color-light)
+}
+
+.csidebar.open input {
+  width: 100%;
+  padding: 0 20px 0 50px;
+}
+
+.csidebar .bi-search {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 20px;
+  background-color: var(--color-second);
+  color: var(--color-white);
+}
+
+.csidebar li a {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  text-decoration: none;
+  background-color: var(--color-default);
+  position: relative;
+  transition: all .5s ease;
+  z-index: 12;
+}
+
+.csidebar li a::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  background-color: var(--color-white);
+  border-radius: 5px;
+  transition: transform 0.3s ease-in-out;
+  transform-origin: left;
+  z-index: -2;
+}
+
+.csidebar li a:hover::after {
+  transform: scaleX(1);
+  color: var(--color-default)
+}
+
+.csidebar li a .link_name {
+  color: var(--color-white);
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+  pointer-events: auto;
+  transition: all 0.4s ease;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.csidebar li a:hover .link_name,
+.csidebar li a:hover i {
+  transition: all 0.5s ease;
+  color: var(--color-default)
+}
+
+.csidebar.open li a .link_name {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.csidebar li i {
+  height: 35px;
+  line-height: 35px;
+  font-size: 18px;
+  border-radius: 5px;
+}
+
+.csidebar li.profile {
+  position: fixed;
+  height: 60px;
+  width: 78px;
+  left: 0;
+  bottom: -8px;
+  padding: 10px 14px;
+  overflow: hidden;
+  transition: all .5s ease;
+}
+
+.csidebar.open li.profile {
+  width: 250px;
+}
+
+.csidebar .profile .profile_details {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.csidebar li img {
+  height: 45px;
+  width: 45px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.csidebar li.profile .name,
+.csidebar li.profile .designation {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--color-white);
+  white-space: nowrap;
+}
+
+.csidebar li.profile .designation {
+  font-size: 12px;
+}
+
+.csidebar .profile #log_out {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  background-color: var(--color-second);
+  width: 100%;
+  height: 60px;
+  line-height: 60px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+
+.csidebar.open .profile #log_out {
+  width: 50px;
+  background: none;
+}
+
+.home-section {
+  position: relative;
+  background-color: var(--color-body);
+  min-height: 100vh;
+  top: 0;
+  left: 78px;
+  width: calc(100% - 78px);
+  transition: all .5s ease;
+  z-index: 2;
+}
+
+.home-section .text {
+  display: inline-block;
+  color: var(--color-default);
+  font-size: 20px;
+  font-weight: 500;
+  margin: 18px;
+}
+
+.csidebar.open~.home-section {
+  left: 250px;
+  width: calc(100% - 250px);
+}
+
+/*SIDE BAR AND NAV STYLES END*/

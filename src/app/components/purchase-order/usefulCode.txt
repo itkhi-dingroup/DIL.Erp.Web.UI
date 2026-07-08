@@ -1,0 +1,178 @@
+
+const start = new Date().getTime();
+    // // code goes here...
+    // let elapsed = new Date().getTime() - start;
+    // console.log("Elapsed Time: " + elapsed);
+
+// SetEditInfo(invoiceno: any) {
+  //   this.masterSvc.GetInvDetailbycode(invoiceno).subscribe(res => {
+  //     this.editinvdetail = res;
+  //     for (let i = 0; i < this.editinvdetail.length; i++) {
+  //       this.addnewproduct();
+  //     };
+  //   });
+
+  //   this.masterSvc.GetInvHeaderbycode(invoiceno).subscribe(res => {
+  //     let editdata: any;
+  //     editdata = res;
+  //     if (editdata != null) {
+  //       this.invoiceform.setValue({
+  //         invoiceNo: editdata.invoiceNo, customerId: editdata.customerId,
+  //         customerName: editdata.customerName, deliveryAddress: editdata.deliveryAddress, remarks: editdata.remarks,
+  //         total: editdata.total, tax: editdata.tax, netTotal: editdata.netTotal, details: this.editinvdetail
+  //       })
+  //     }
+  //   });
+  // }
+
+
+  // returnTuples(departmentName: string, employeeId: number): [string, number]
+  // {
+  //   return [departmentName, employeeId];
+  // }
+
+
+  // addnewproduct() {
+  //   this.invoicedetail = this.invoiceform.get("details") as FormArray;
+
+  //   let customercode = this.invoiceform.get("customerId")?.value;
+  //   if ((customercode != null && customercode != '')  || this.isedit) {
+  //     this.invoicedetail.push(this.Generaterow());
+  //   } else {
+  //     this.alert.warning('Please select the customer', 'Validation');
+  //   }
+  // }
+
+  // get invproducts() {
+  //   return this.invoiceform.get("details") as FormArray;
+  // }
+
+  // Generaterow() {
+  //   return this.builder.group({
+  //     invoiceNo: this.builder.control(''),
+  //     productCode: this.builder.control('', Validators.required),
+  //     productName: this.builder.control(''),
+  //     qty: this.builder.control(1),
+  //     salesPrice: this.builder.control(0),
+  //     total: this.builder.control({ value: 0, disabled: true })
+  //   });
+  // }
+
+
+
+
+  // customerchange() {
+  //   let customercode = this.invoiceform.get("customerId")?.value;
+  //   this.masterSvc.GetCustomerbycode(customercode).subscribe(res => {
+  //     let custdata: any;
+  //     custdata = res;
+  //     if (custdata != null) {
+  //       this.invoiceform.get("deliveryAddress")?.setValue(custdata.address + ',' + custdata.phoneno + ',' + custdata.email);
+  //       this.invoiceform.get("customerName")?.setValue(custdata.name);
+  //     }
+  //   });
+  // }
+
+  // productchange(index: any) {
+  //   this.invoicedetail = this.invoiceform.get("details") as FormArray;
+  //   this.invoiceproduct = this.invoicedetail.at(index) as FormGroup;
+  //   let productcode = this.invoiceproduct.get("productCode")?.value;
+  //   this.masterSvc.GetProductbycode(productcode).subscribe(res => {
+  //     let proddata: any;
+  //     proddata = res;
+  //     console.log(proddata);
+  //     if (proddata != null) {
+  //       this.invoiceproduct.get("productName")?.setValue(proddata.name);
+  //       this.invoiceproduct.get("salesPrice")?.setValue(proddata.price);
+  //       this.Itemcalculation(index);
+  //     }
+  //   });
+  // }
+
+  // Itemcalculation(index: any) {
+  //   this.invoicedetail = this.invoiceform.get("details") as FormArray;
+  //   this.invoiceproduct = this.invoicedetail.at(index) as FormGroup;
+  //   let qty = this.invoiceproduct.get("qty")?.value;
+  //   let price = this.invoiceproduct.get("salesPrice")?.value;
+  //   let total = qty * price;
+  //   this.invoiceproduct.get("total")?.setValue(total);
+
+  //   this.summarycalculation();
+  // }
+  // Removeproduct(index: any){
+  //   if(confirm('Do you want to remove?')){
+  //     this.invproducts.removeAt(index);
+  //     this.summarycalculation();
+
+  //   }
+  // }
+
+  // summarycalculation() {
+  //   let array = this.invoiceform.getRawValue().details;
+  //   let sumtotal = 0
+  //   array.forEach((x: any) => {
+  //     sumtotal = sumtotal + x.total;
+  //   });
+
+  //   // tax calculation
+  //   let sumtax = (7 / 100) * sumtotal;
+  //   let nettotal = sumtotal + sumtax;
+
+  //   this.invoiceform.get("total")?.setValue(sumtotal);
+  //   this.invoiceform.get("tax")?.setValue(sumtax);
+  //   this.invoiceform.get("netTotal")?.setValue(nettotal);
+  // }
+
+  // const regex = new RegExp(`(^${'A'}.*)|( ${'A'}.*)`, 'i');
+      // const regex = new RegExp(`(^${'A'}.*)`, 'i');
+      //  = itemsList.filter(x => regex.test(x.itemName));
+      // const filteredItemsList = itemsList.find(x => x.itemName === 'A');
+      // this.items = filteredItemsList;
+
+      // const sortedItemAsc = this.items.sort((a, b) => (a.itemName < b.itemName) ? -1 : 1); 
+    // const sortedItemDesc = this.items.sort((a, b) => (a.itemName > b.itemName) ? -1 : 1);
+    // const filteredItems = this.items.filter((a) => a.itemName !== null && a.itemName.startsWith('Z') && a.itemName.length <= 4);
+    // console.log(JSON.stringify(filteredItems));
+    // console.log(this.items.length);
+
+
+    // const start = new Date().getTime();
+      // console.log(start);
+      // CODE TO ASSESS GOES HERE
+      // let elapsed = new Date().getTime() - start;
+      // console.log(elapsed);
+
+      
+                <!-- <input name="BusinessPartnerCode" class="form-control" type="text" (keyup)="sendData($event)">
+                        <ng-template ngFor let-bp [ngForOf]="filteredBusinessPartners" let-i="index">
+                            <hr *ngIf="i > 0" />
+                            <p>{{ bp.cardName }}</p>
+                        </ng-template> -->
+
+
+                                  <!-- <select class="form-control" formControlName="BusinessPartnerCode">                            
+                            <option value="{{bp.cardCode}}" *ngFor="let bp of businessPartners">{{bp.cardName}}</option>
+                        </select> -->
+
+
+
+                         <app-udf udfs="poUDFModels" controlIndex="i"></app-udf> -->
+
+                        <!-- <div class="form-group"> -->
+                        <!--<div [ngSwitch]="udfModel.controlType">
+                                <label for="{{i}}">{{udfModel.descr}}</label>
+                                <input class="form-control form-control-sm" type="text" [id]="i" *ngSwitchCase="'TB'" [formControlName]="udfModel.fieldID" [value]="udfModel.dflt">
+                                <input class="form-control form-control-sm" type="number" [id]="i" *ngSwitchCase="'NUM'" [formControlName]="udfModel.fieldID" />
+                                <input class="form-control" type="date" *ngSwitchCase="'DTP'" [id]="i" [placeholder]="udfModel.controlType" [formControlName]="udfModel.fieldID" />
+                                <select class="form-select form-select-sm" *ngSwitchCase="'DD'" [id]="i" [formControlName]="udfModel.fieldID">
+                                    <option value="{{opt.fLdValue}}" *ngFor="let opt of udfModel.opts">{{opt.descr}}</option>
+                                </select>
+                                <select class="form-select form-select-sm" *ngSwitchCase="'DDRT'" [id]="i" [formControlName]="udfModel.fieldID">
+                                    <option>{{udfModel.controlType}}</option>
+                                    <option>Option 1 RT</option>
+                                    <option>Option 2 RT</option>
+                                    <option>Option 3 RT</option>
+                                </select>
+                                <input class="form-control-sm" type="text" [id]="i" *ngSwitchDefault placeholder="Default" [formControlName]="udfModel.fieldID" [value]="udfModel.dflt" />
+                            </div>-->
+                        <!-- </div> -->

@@ -1,0 +1,65 @@
+<h4>Purchase Requisitions</h4>
+<!-- <div class="card" style="width: 1200px"> -->
+<div class="card" style="width: 100%">
+<div class="card-header">
+    <a class="btn btn-success" type="button" routerLink="/purchaserequisition">Create New [+]</a> |    
+    <a class="btn btn-warning" type="button" (click)="postPurchaseRequisitions()">POST</a>     
+</div>
+<div class="card-body">
+    <!-- <table class="table table-bordered"> -->
+    <table class="table table-striped table-bordered table-sm">
+        <thead class="bg-dark text-white">
+            <tr>
+                <td>P.R ID</td>
+                <td>P.R #</td>
+                <td>Vendor</td>
+                <td>Branch</td>
+                <td>Payment Term</td>
+                <td>Total Amount </td>
+                <td>Total Tax Amount</td>
+                <td>Net Amount</td>
+                <td>Action</td>
+                <td>Post</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let pr of purchaseRequisitions">
+                <td class="p-6">{{pr.prId}}</td>
+                <td>{{pr.prNum}}</td>
+                <td>{{pr.vendorName}}</td>
+                <td>{{pr.branchName}}</td>
+                <td>{{pr.paymentTermName}}</td>
+                <td>{{pr.totalPOAmount.toLocaleString()}}</td>
+                <td>{{pr.totalPOTaxAmount.toLocaleString()}}</td>
+                <td>{{pr.totalPOAmountWithTax.toLocaleString()}}</td>
+                
+                <!-- Action -->
+                <td style="width: 15%" [ngSwitch]="pr.prNum">
+                    <div *ngSwitchCase="0" class="p-2">
+                        <a type="button" class="btn btn-link" (click)="editPR(pr.prId)">Edit</a> |
+                        <a type="button" class="btn btn-link" (click)="deletePR(pr.prId)">Delete</a>
+                    </div>
+                    <div *ngSwitchDefault>
+                        <a type="button" class="btn btn-link" (click)="viewPR(pr.prId)">View</a>
+                    </div>
+                </td>
+                
+                <!-- Post -->
+                <td style="width: 5%" [ngSwitch]="pr.prNum">
+                    <div *ngSwitchCase="0">                      
+                        <div class="form-check">
+                            <input class="form-check-input" (change)="addOrRemovePRId(pr.poId)" type="checkbox" value="" id="{{pr.poId}}">
+                        </div>
+                    </div>
+                    <div *ngSwitchDefault>
+                        <span class="bi bi-check blue-color"></span>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+</div>

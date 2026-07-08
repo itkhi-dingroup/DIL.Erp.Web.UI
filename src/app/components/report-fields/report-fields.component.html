@@ -1,0 +1,30 @@
+<form [formGroup]="fg" (ngSubmit)="viewReport()">
+    <div *ngFor="let udf of docParams;">
+        <div class="row mb-2">
+            <div class="col-sm-4">
+                <div *ngIf="udf.isDiscrete===false; then thenBlock else elseBlock"></div>
+                <ng-template #thenBlock>
+                    <div class="form-group">
+                        <label class="form-label">{{udf.paramName}}</label>
+                        <input class="form-control form-control-sm" [type]="udf.paramType"
+                            [formControlName]="udf.paramName" />
+                    </div>
+                </ng-template>
+
+                <ng-template #elseBlock>
+                    <label class="form-label">{{udf.paramName}}</label>
+                    <select class="form-select form-select-sm" [formControlName]="udf.paramName">
+                        <option [value]="paramVal.discreteValue" *ngFor="let paramVal of udf.opts;">
+                            {{paramVal.discreteValue}}
+                        </option>
+                    </select>
+                </ng-template>
+            </div>
+        </div>      
+    </div>
+    <div class="row mb-2">
+        <div class="col-sm-4">
+            <button class="btn btn-primary btn-md" type="submit">View Report</button>
+        </div>
+    </div>
+</form>

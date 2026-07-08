@@ -1,0 +1,114 @@
+<div>
+    <h4>Purchase Order UDFs</h4>
+    <a class="btn btn-primary" type="button" (click)="syncUDFs()">Sync UDFs</a> |
+    <a class="btn btn-secondary disabled" type="button" (click)="mapUDFs()">Map UDFs</a> |
+    <a class="btn btn-danger" type="button" (click)="loadUnmappedUDFs()">Unmapped</a> |
+    <a class="btn btn-success" type="button" (click)="loadMappedUDFs()">Mapped</a> |
+    <a class="btn btn-primary" type="button" (click)="loadUDFs()">All</a> |
+    <label>UDFs Count : {{udfs.length}}</label>
+</div>
+<div class="card" style="width: 100%">
+    <div class="card-body">
+        <table id='packages' class="table table-bordered table-sm">
+            <thead class="bg-dark text-white">
+                <tr>
+                    <td [width]="100" class="text-center">Object</td>
+                    <td>Description</td>
+                    <td [width]="100" class="text-center">Status</td>
+                    <td [width]="100" class="text-center">Action</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let udf of udfs;let i = index" class="text-sm">
+                    <td class="text-center text-sm">{{udf.tableID}}</td>
+                    <td class="text-sm">{{udf.descr}}</td>
+
+                    <ng-container
+                        *ngIf="udf.series === null && udf.groupCode === null && udf.itmsGrpCode === null; then unMapped; else mapped">
+                    </ng-container>
+
+                    <ng-template #unMapped>
+                        <td [width]="100" class="text-center text-danger text-sm">Not mapped</td>
+                        <td [width]="100" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal"
+                            [attr.data-bs-target]="'#staticBackdrop' + i">Map</td>
+                    </ng-template>
+                    <ng-template #mapped>
+                        <td [width]="100" class="text-center text-success text-sm">Mapped</td>
+                        <td [width]="100" class="btn btn-outline-warning btn-sm" data-bs-toggle="modal"
+                            [attr.data-bs-target]="'#staticBackdrop' + i">Remap</td>
+                    </ng-template>
+
+                    <!-- Modal Start-->
+                    <div class="modal fade" [id]="'staticBackdrop' + i" data-bs-backdrop="static" data-bs-keyboard="false"
+                        tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="staticBackdropLabel">UDF Mappings</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                        aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">                                    
+                                    <form>
+                                        <div id="headerUdfMapping">
+                                            <div class="input-group mb-3">
+                                                <span class="input-group-text bold" id="basic-addon1">Selected Object:
+                                                </span>
+                                                <input type="text" class="form-control" aria-describedby="basic-addon1"
+                                                    [value]="selectedObject" disabled>
+                                            </div>
+
+                                            <div class="input-group mb-3">
+                                                <span class="input-group-text bold" id="basic-addon1">Selected UDF:
+                                                </span>
+                                                <input type="text" class="form-control" aria-describedby="basic-addon1"
+                                                    [value]="selectedUdf" disabled>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label class="form-label">Series</label>
+                                                <!-- <select class="form-select form-select-sm" [formControlName]="udf.aliasID"> -->
+                                                <select class="form-select form-select-sm">
+                                                    <option [value]="s.series" *ngFor="let s of series">{{s.seriesName}}
+                                                    </option>
+                                                </select>
+                                            </div>
+
+                                            <!--<div class="form-group">
+                                              <label class="form-label">Vendor Group</label>
+                                                <select class="form-select form-select-sm"
+                                                    [formControlName]="udf.aliasID"> -->
+                                            <!-- <option value="{{opt.fLdValue}}" *ngFor="let opt of udf.opts">{{opt.descr}}</option> -->
+                                            <!-- </select>
+                                            </div>
+                                        </div>
+                                        <div id="detailUdfMapping">
+                                            <div class="form-group">                                                
+                                                <label class="form-label">Item Group</label>
+                                                <select class="form-select form-select-sm" [formControlName]="udf.aliasID"> -->
+                                            <!-- <option value="{{opt.fLdValue}}" *ngFor="let opt of udf.opts">{{opt.descr}}</option> -->
+                                            <!-- </select>
+                                            </div>-->
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary"
+                                        data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Modal End -->
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#packages").DataTable();
+    });
+</script>

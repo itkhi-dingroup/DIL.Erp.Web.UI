@@ -1,0 +1,49 @@
+.headerRow {
+    font-size: x-small;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.data-field-right {
+    font-size: x-small;
+    /* white-space: nowrap; */
+    text-align: right;
+}
+
+.data-field-left {
+    font-size: x-small;
+    white-space: nowrap;
+    text-align: left;
+}
+
+/* @media print and (orientation: landscape) {    
+    header,
+    footer,
+    aside,
+    form {
+        display: none;
+    }
+
+    article {
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+}
+
+@page {
+  margin: 2cm;
+}
+
+@page:first {
+    margin: 0cm;
+}
+@page:last {
+    margin: 5cm;
+}
+@page:left {
+    margin: 2cm 1.5cm 2cm 2cm;
+}
+@page:right {
+    margin: 2cm 2cm 2cm 1.5cm;
+} */

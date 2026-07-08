@@ -1,0 +1,77 @@
+<div class="row mb-3">
+    <h4 class="ml-3 mt-2">Permissions</h4>
+    <div class="col-4">
+        <label for="country" class="form-label">Company</label>
+        <select class="form-select" formControlName="dbName" (change)="getRolesByCompany($event)">
+            <option value="{{company.dbName}}" *ngFor="let company of companies;let i = index" [selected]="i === 1">
+                {{company.dbName}}</option>
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-6">
+        <div class="card" style="width: 100%">
+            <div class="card-header">
+                <div>
+                    <h3 class="mt-2 direction">Erp Permissions</h3>
+                    <a class="btn btn-success" routerLink="/register">Create New [+]</a>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-sm">
+                    <thead class="bg-dark text-white">
+                        <tr>
+                            <th>Permission Id</th>
+                            <th>Role Id</th>
+                            <th>Object Permission Id</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- <tr *ngFor="let user of users">
+                            <td class="p-6">{{user.userId}}</td>
+                            <td>{{user.firstName}} {{user.lastName}}</td>
+                            <td><a class="btn btn-link">{{user.username}}</a></td>
+                            <td>{{user.isActive}}</td>
+                        <td style="width: 15%">
+                                <a class="btn btn-link">Edit</a>
+                                <a class="btn btn-link">Delete</a>
+                            </td>
+                        </tr> -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-6">
+        <div class="card" style="width: 100%">
+            <div class="card-header">
+                <h4 class="direction">SAP Permissions</h4>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-sm">
+                    <thead class="bg-dark text-white">
+                        <tr>
+                            <th>Object Code</th>
+                            <th>Permission Id</th>
+                            <th>Permission Type</th>
+                            <th>Role Id</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- <tr *ngFor="let user of users">
+                            <td class="p-6">{{user.userId}}</td>
+                            <td>{{user.firstName}} {{user.lastName}}</td>
+                            <td><a class="btn btn-link">{{user.username}}</a></td>
+                            <td>{{user.isActive}}</td>
+                        <td style="width: 15%">
+                                <a class="btn btn-link">Edit</a>
+                                <a class="btn btn-link">Delete</a>
+                            </td>
+                        </tr> -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

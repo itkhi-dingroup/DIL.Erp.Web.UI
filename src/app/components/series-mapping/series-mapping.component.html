@@ -1,0 +1,62 @@
+<form>
+    <h4>Series Mapping</h4>
+    <div class="container-fluid mt-2">
+        <div class="row">
+            <div class="col">
+                <select class="form-select form-select-sm" aria-label=".form-select-sm example"
+                    (change)="getSelectedObject($event)">
+                    <option value="" selected>Select Document</option>
+                    <option [value]="obj.objectCode" *ngFor="let obj of _confObjects">{{obj.objectName}}</option>
+                </select>
+            </div>
+            <div class="col">
+                <select class="form-select form-select-sm" aria-label=".form-select-sm example">
+                    <option value="" selected>Select Series</option>
+                    <option [value]="s.series" *ngFor="let s of _series">{{s.seriesName}}</option>
+                </select>
+            </div>
+            <div class="col-6"></div>
+        </div>
+        <div class="row m-2">
+            <div class="col">
+                <button type="button" class="btn btn-primary btn-sm">Map</button> |
+                <button type="button" class="btn btn-info btn-sm" (click)="showMapped()">Show Mapped</button> |
+                <button type="button" class="btn btn-info btn-sm" (click)="showUnmapped()">Show Unmapped</button> |
+                <button type="button" class="btn btn-info btn-sm" (click)="showAll()">Show All</button>
+            </div>
+            <div class="col-8">
+            </div>
+        </div>
+        <div class="row">
+
+        </div>
+        <div class="row">
+            <table class="table table-bordered table-sm">
+                <thead>
+                    <th [width]="50" class="text-center text-primary">#</th>
+                    <th [width]="75" class="text-center">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="flexCheckMain">
+                        </div>
+                    </th>
+                    <th [width]="100" class="text-center text-primary">Code</th>
+                    <th class="text-primary">Name</th>
+                    <th [width]="120" class="text-center text-primary">Mapped</th>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let o of _objectsToMap; let i = index">
+                        <td class="text-center">{{ i + 1 }}</td>
+                        <td class="text-center">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                            </div>
+                        </td>
+                        <td class="text-center">{{o.groupCode}}</td>
+                        <td>{{o.groupName}}</td>
+                        <td class="text-center">True/False</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form>

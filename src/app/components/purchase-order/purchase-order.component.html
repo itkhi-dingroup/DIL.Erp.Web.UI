@@ -1,0 +1,414 @@
+<form class="container-fluid rounded-2 border border-primary extraSmallFontSize"
+    style="width:auto; margin-top: 10px; border-color: brown;" [formGroup]="poForm" (ngSubmit)="SavePurchaseOrder()">
+    <h4 class="text-center p-2 {{titleColor}} mb-3 mt-2 rounded-2">{{pageTitle}}</h4>
+    <div class="row mb-2">
+        <div class="col-sm-2">
+            <div class="form-group">
+                <label>P.O #</label>
+                <input formControlName="PONum" class="form-control smallFontSize" />
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="form-group">
+                <label>P.O Date</label>
+                <input type="date" formControlName="PODate" class="form-control smallFontSize" required />
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="form-group">
+                <label>P.O Delivery Date</label>
+                <input type="date" formControlName="PODeliveryDate" class="form-control smallFontSize" required />
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="form-group">
+                <label>P.O Type</label>
+                <select class="form-control smallFontSize" formControlName="POType" onchange="">
+                    <option [selected]="true" value="I" class="dropdown-item">Item</option>
+                    <option value="S" class="dropdown-item">Service</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="form-group">
+                <label class="form-label">Series</label>
+                <select class="form-control smallFontSize" formControlName="Series" (blur)="initItems($event)"
+                    (change)="isDetailExists()">
+                    <option value="" selected>Select Series</option>
+                    <option value="{{s.series}}" *ngFor="let s of series">{{s.seriesName}}</option>
+                </select>
+            </div>
+        </div>
+        <div class="col-sm-2">
+            <div class="form-group">
+                <label for="VendorName">Vendor</label>
+                <input class="form-control smallFontSize" list="vendorCodeList" maxlength="100"
+                    formControlName="VendorName" (keyup)="sendBusinessPartnerData($event)" (blur)="setVendorCode()"
+                    placeholder="{{businessPartnerPlaceHolder}}" />
+                <datalist id="vendorCodeList">
+                    <option value="{{bp.bpName}}" *ngFor="let bp of filteredBusinessPartners">{{bp.bpCode}}</option>
+                </datalist>
+                <div class="form-text text-danger smallFontSize"
+                    *ngIf="!isVendorValid && (poForm.controls.VendorName.dirty || poForm.controls.VendorName.touched)">
+                    Vendor is not valid.
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control smallFontSize" formControlName="VendorCode" hidden />
+            </div>
+        </div>
+    </div>
+    <div class="row mb-2">
+
+        <div class="col-sm-2">
+            <div class="form-group">
+                <label for="PaymentTermName">Payment Terms</label>
+                <input class="form-control smallFontSize" maxlength="30" list="paymentTermList"
+                    formControlName="PaymentTermName" (keyup)="sendPaymentTermData($event)" (blur)="setPaymentTermId()"
+                    placeholder="{{paymentTermsPlaceHolder}}" />
+                <datalist id="paymentTermList">
+                    <option value="{{term.paymentTermName}}" *ngFor="let term of filteredPaymentTerms;">
+                        {{term.paymentTermId}}</option>
+                </datalist>
+                <div class="form-text text-danger smallFontSize"
+                    *ngIf="!isPaymentTermValid && (poForm.controls.PaymentTermName.dirty || poForm.controls.PaymentTermName.touched)">
+                    Payment Term is not valid.
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="text" class="form-control smallFontSize" formControlName="PaymentTermId" hidden />
+            </div>
+        </div>
+
+        <div class="col-sm-2">
+            <div class="form-group">
+                <label>Currency</label>
+                <input class="form-control smallFontSize" maxlength="3" list="currCodesHeaderList"
+                    formControlName="HeaderCurrencyCode" (keyup)="sendCurrencyCodeData($event)"
+                    (blur)="setCurrencyCode()" />
+                <datalist id="currCodesHeaderList">
+                    <option value="{{ccode.currencyCode}}" *ngFor="let ccode of currencyCodes"></option>
+                </datalist>
+            </div>
+        </div>
+
+        <div class="col-sm-8">
+            <div class="form-group">
+                <label for="Comments">Comments</label>
+                <input type="text" minlength="" maxlength="254" formControlName="Comments"
+                    class="form-control smallFontSize" />
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER UDF TAB START -->
+    <div class="row mb-2 mt-2">
+        <div class="col-sm-12">
+            <ul class="nav nav-tabs">
+                <li class="nav-item">
+                    <a (click)="toggleHeaderContentTabDisplay()" class="nav-link active"
+                        data-bs-toggle="tab">Header-UDFs</a>
+                </li>
+            </ul>
+        </div>
+        <div class="tab-content mt-2">
+            <div class="tab-pane fade show active" id="home" [style]="tabContenttDisplay" formGroupName="POUDFs">
+                <div class="row mb-2">
+                    <div class="col-sm-2" *ngFor="let udf of poUDFs;let i=index;">
+                        <div class="form-group" *ngIf="udf.controlType=='TB'">
+                            <label class="form-label" [for]="udf.aliasID">{{udf.descr}}</label>
+
+                            <div *ngIf="udf.aliasID != 'Com1Code' && udf.aliasID != 'Com1Name'">
+                                <input class="form-control form-control-sm" type="text"
+                                    [formControlName]="udf.aliasID" />
+                            </div>
+
+                            <div *ngIf="udf.aliasID == 'Com1Code'">
+                                <input class="form-control form-control-sm" list="vendorCodeList" maxlength="100"
+                                    type="text" formControlName="Com1Code" (keyup)="sendBusinessPartnerData($event)"
+                                    (blur)="setUdfVendorCode()" placeholder="{{businessPartnerPlaceHolder}}" />
+                                <datalist id="vendorCodeList">
+                                    <option value="{{bp.bpName}}" *ngFor="let bp of filteredBusinessPartners">
+                                        {{bp.bpCode}}</option>
+                                </datalist>
+                                <div class="form-text text-danger smallFontSize"
+                                    *ngIf="!isUdfVendorValid && (poForm.controls.POUDFs.controls['Com1Code'].dirty || poForm.controls.POUDFs.controls['Com1Code'].touched)">
+                                    Commision Code 1 is not valid.</div>
+                            </div>
+
+                            <div *ngIf="udf.aliasID == 'Com1Name'">
+                                <input class="form-control form-control-sm" type="text" [formControlName]="udf.aliasID"
+                                    readonly />
+                            </div>
+
+                        </div>
+                        <div class="form-group" *ngIf="udf.controlType=='NUM'">
+                            <label class="form-label" [for]="udf.aliasID">{{udf.descr}}</label>
+                            <input class="form-control form-control-sm" type="number" [formControlName]="udf.aliasID" />
+                        </div>
+                        <div class="form-group" *ngIf="udf.controlType=='DTP'">
+                            <label class="form-label" [for]="udf.aliasID">{{udf.descr}}</label>
+                            <input class="form-control form-control-sm" type="date" [formControlName]="udf.aliasID" />
+                        </div>
+                        <div class="form-group" *ngIf="udf.controlType=='DD'">
+                            <label class="form-label" [for]="udf.aliasID">{{udf.descr}}</label>
+                            <select class="form-select form-select-sm" [formControlName]="udf.aliasID">
+                                <option value="{{opt.fLdValue}}" *ngFor="let opt of udf.opts">{{opt.descr}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group" *ngIf="udf.controlType=='DDRT'">
+                            <label class="form-label" [for]="udf.aliasID">{{udf.descr}}</label>
+                            <select class="form-select form-select-sm" [formControlName]="udf.aliasID">
+                                <option value="{{opt.fLdValue}}" *ngFor="let opt of udf.opts">{{opt.descr}}</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- HEADER UDF TAB END -->
+
+    <!-- PO DETAIL START -->
+    <div class="row">
+        <div class="col-sm-12">
+            <table class="table table-bordered" formArrayName="Details">
+                <thead class="bg-primary text-white">
+                    <tr>
+                        <td class="smallFontSize" style="width: 4%;">S.No.</td>
+                        <td class="smallFontSize" style="width: 10%;">Item</td>
+                        <td class="smallFontSize" style="width: 15%;">Description</td>
+                        <td class="smallFontSize" style="width: 2%;">UDFs</td>
+                        <td class="smallFontSize" style="width: 7%;">Quantity</td>
+                        <td class="smallFontSize" style="width: 7%;">Price</td>
+                        <td class="smallFontSize" style="width: 6%;">Amount</td>
+                        <td class="smallFontSize" style="width: 10%;" hidden>TaxGroupCode</td>
+                        <td class="smallFontSize" style="width: 10%;">Tax Group</td>
+                        <td class="smallFontSize" style="width: 5%;">Tax Rate %</td>
+                        <td class="smallFontSize" style="width: 7%;">Tax Amount</td>
+                        <td class="smallFontSize" style="width: 7%;">Net Amount</td>
+                        <td class="smallFontSize" style="width: 10%;" hidden>Currency</td>
+                        <td class="smallFontSize" style="width: 8%;" hidden>WarehouseCode</td>
+                        <td class="smallFontSize" style="width: 8%;">Warehouse</td>
+                        <td class="smallFontSize" style="width: 5%;"></td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let ctrl of poForm.controls.Details.controls let i=index" [formGroupName]="i">
+
+                        <td style="align-content: center;">
+                            <label class="smallFontSize">{{i + 1}}</label>
+                        </td>
+
+                        <td>
+                            <!-- <input id="myInput" class="form-control smallFontSize" maxlength="200" list="itemsList" -->
+                            <input class="form-control smallFontSize" maxlength="200" list="itemsList"
+                                formControlName="ItemCode" (keyup)="filterItems($event)" (change)="getItemDetail(i)"
+                                (blur)="initWarehouses($event)" placeholder="{{itemsPlaceHolder}}" />
+                            <datalist id="itemsList">
+                                <option value="{{itm.itemCode}}" *ngFor="let itm of filteredItems">{{itm.itemDescription}}</option>
+                            </datalist>
+                            <div class="form-text text-danger smallFontSize"
+                                *ngIf="!isItemValid && (poFormDetailControls[i].controls.ItemCode.touched || poFormDetailControls[i].controls.ItemCode.dirty)">
+                                Selected item is not valid.
+                            </div>
+                        </td>
+
+                        <td>
+                            <input class="form-control smallFontSize" formControlName="ItemDescription" />
+                        </td>
+
+                        <td>
+                            <button type="button" class="btn btn-outline-primary btn-sm" data-toggle="modal"
+                                [attr.data-target]="'#modal'+ i">...</button>
+                        </td>
+
+                        <td>
+                            <!-- <input (change)="performCalculation(i)" class="form-control smallFontSize" type="number" formControlName="Quantity" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length > 6) return false;" /> -->
+                            <input (change)="performCalculation(i)" class="form-control smallFontSize" type="number"
+                                formControlName="Quantity" />
+                        </td>
+
+                        <td>
+                            <!-- <input (change)="performCalculation(i)" class="form-control smallFontSize" formControlName="Price" type="number" pattern="/^-?\d+\.?\d*$/" onKeyPress="if(this.value.length > 6) return false;" /> -->
+                            <input (change)="performCalculation(i)" class="form-control smallFontSize"
+                                formControlName="Price" type="number" />
+                        </td>
+
+                        <td>
+                            <input class="form-control smallFontSize" formControlName="TotalAmount" />
+                        </td>
+
+                        <td hidden>
+                            <input type="text" class="form-control smallFontSize" formControlName="TaxGroupCode" />
+                        </td>
+
+                        <td>
+                            <input class="form-control smallFontSize" maxlength="50" list="taxGroupList"
+                                formControlName="TaxGroupName" (keyup)="sendTaxGroupData($event)"
+                                (blur)="setTaxGroupCode(i)" (change)="performCalculation(i)"
+                                placeholder="{{taxGroupsPlaceHolder}}" />
+                            <datalist id="taxGroupList">
+                                <option value="{{vatGroup.taxGroupName}}" *ngFor="let vatGroup of filteredVatGroups">
+                                    {{vatGroup.taxGroupCode}}</option>
+                            </datalist>
+
+                            <div class="form-text text-danger smallFontSize"
+                                *ngIf="!isItemValid && (poFormDetailControls[i].controls.ItemCode.touched || poFormDetailControls[i].controls.ItemCode.dirty)">
+                                Tax Group is not valid.
+                            </div>
+                        </td>
+
+                        <td>
+                            <input class="form-control smallFontSize" formControlName="TaxRate" />
+                        </td>
+
+                        <td>
+                            <input class="form-control smallFontSize" formControlName="TaxAmount" />
+                        </td>
+
+                        <td>
+                            <input class="form-control smallFontSize" formControlName="TotalAmountAfterTax" />
+                        </td>
+
+                        <td hidden>
+                            <input type="text" class="form-control smallFontSize" formControlName="CurrencyCode"
+                                [value]="selectedCurrency" />
+                        </td>
+
+                        <td hidden>
+                            <input type="text" class="form-control smallFontSize" formControlName="WarehouseCode" />
+                        </td>
+
+                        <td>
+                            <input class="form-control smallFontSize" maxlength="100" list="warehousesList"
+                                formControlName="WarehouseName" (keyup)="sendWarehouseData($event)"
+                                (blur)="setWarehouseCode(i)" placeholder="{{warehousesPlaceHolder}}" />
+                            <datalist id="warehousesList">
+                                <option value="{{whs.whsName}}" *ngFor="let whs of warehouses">
+                                    {{whs.whsCode}}</option>
+                            </datalist>
+
+                            <div class="form-text text-danger smallFontSize"
+                                *ngIf="!isWarehouseValid && (poFormDetailControls[i].controls.WarehouseName.touched || poFormDetailControls[i].controls.WarehouseName.dirty)">
+                                Tax Group is not valid.
+                            </div>
+                        </td>
+
+                        <td>
+                            <button type="button" (click)="removeItem(i)"
+                                class="btn btn-outline-danger btn-sm {{hideControl}}">Remove</button>
+                        </td>
+
+                        <!-- Modal Start-->
+                        <div class="modal fade" [id]="'modal' + i" data-backdrop="static" data-keyboard="false"
+                            tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-scrollable">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h1 class="modal-title fs-5" id="staticBackdropLabel">Line Items UDFs</h1>
+                                        <button type="button" class="close" data-dismiss="modal"
+                                            aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form formGroupName="PODUDFs">
+                                            <div class="row mb-2">
+                                                <div class="col-sm-12" *ngFor="let udf of podUDFs;">
+
+                                                    <div class="form-group" *ngIf="udf.controlType=='TB'">
+                                                        <label class="form-label"
+                                                            [for]="udf.aliasID">{{udf.descr}}</label>
+                                                        <input class="form-control form-control-sm" type="text"
+                                                            [formControlName]="udf.aliasID" />
+                                                    </div>
+
+                                                    <div class="form-group" *ngIf="udf.controlType=='NUM'">
+                                                        <label class="form-label"
+                                                            [for]="udf.aliasID">{{udf.descr}}</label>
+                                                        <input class="form-control form-control-sm" type="number"
+                                                            [formControlName]="udf.aliasID" />
+                                                    </div>
+
+                                                    <div class="form-group" *ngIf="udf.controlType=='DTP'">
+                                                        <label class="form-label"
+                                                            [for]="udf.aliasID">{{udf.descr}}</label>
+                                                        <input class="form-control form-control-sm" type="date"
+                                                            [formControlName]="udf.aliasID" />
+                                                    </div>
+
+                                                    <div class="form-group" *ngIf="udf.controlType=='DD'">
+                                                        <label class="form-label"
+                                                            [for]="udf.aliasID">{{udf.descr}}</label>
+                                                        <select class="form-select form-select-sm"
+                                                            [formControlName]="udf.aliasID">
+                                                            <option value="{{opt.fLdValue}}"
+                                                                *ngFor="let opt of udf.opts">{{opt.descr}}</option>
+                                                        </select>
+                                                    </div>
+
+                                                    <div class="form-group" *ngIf="udf.controlType=='DDRT'">
+                                                        <label class="form-label"
+                                                            [for]="udf.aliasID">{{udf.descr}}</label>
+                                                        <select class="form-select form-select-sm"
+                                                            [formControlName]="udf.aliasID">
+                                                            <option value="{{opt.fLdValue}}"
+                                                                *ngFor="let opt of udf.opts">{{opt.descr}}</option>
+                                                        </select>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-primary" data-dismiss="modal"
+                                            (click)="calculateQuantityNPrice(i)">OK</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Modal End -->
+
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="12">
+                            <button (click)="addNewItem(null, null)" type="button"
+                                class="btn btn-outline-primary btn-sm {{hideControl}}">[+]</button>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <!-- PO DETAIL END -->
+
+    <!-- GRAND TOTALS START -->
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Total Amount</label>
+                <input formControlName="TotalPOAmount" class="form-control smallFontSize">
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Total Tax Amount</label>
+                <input formControlName="TotalPOTaxAmount" class="form-control smallFontSize">
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label>Total Net Amount</label>
+                <input formControlName="TotalPOAmountWithTax" class="form-control smallFontSize">
+            </div>
+        </div>
+        <div class="col-sm-12 mb-2 mt-3">
+            <button class="btn {{buttonColor}} btn-md {{hideControl}}" type="submit">{{ buttonValue }}</button>
+            <span class="{{hideControl}}"> | </span>
+            <a class="btn btn-primary btn-md" type="button" routerLink="/purchaseorders">P.O List</a>
+        </div>
+    </div>
+    <!-- GRAND TOTALS END -->
+</form>

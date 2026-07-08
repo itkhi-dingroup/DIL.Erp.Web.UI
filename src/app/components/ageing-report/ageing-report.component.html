@@ -1,0 +1,104 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        @media print and (orientation: portrait) {
+            /* CSS rules for portrait mode go here */
+        }
+
+        @media print and (orientation: landscape) {
+            /* CSS rules for landscape mode go here */
+        }
+
+        @media print and (orientation: portrait) {
+            body {
+                font-size: 12pt;
+            }
+        }
+
+        @media print and (orientation: landscape) {
+            body {
+                width: 210mm;
+                height: 297mm;
+            }
+        }
+
+        @media print {
+            html,
+            body {
+                width: 210mm;
+                height: 297mm;
+            }
+        }
+    </style>
+</head>
+
+<body> -->
+<button class="btn btn-primary" id="ageingReport" (click)="print()">Print</button>
+<div id="ageingReport">
+    <h1>Expense Analysis Report</h1>
+    <div class="row">
+        <table>
+            <thead>
+                <tr class="headerRow">
+                    <th></th>
+                    <th>Jan-YY</th>
+                    <th>Feb-YY</th>
+                    <th>Mar-YY</th>
+                    <th>Apr-YY</th>
+                    <th>May-YY</th>
+                    <th>Jun-YY</th>
+                    <th>Jul-YY</th>
+                    <th>Aug-YY</th>
+                    <th>Sep-YY</th>
+                    <th>Oct-YY</th>
+                    <th>Sep-YY</th>
+                    <th>Dec-YY</th>
+                    <th>Total</th>
+                    <th>Accum</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let exp of _ageingReportData">
+
+                    <td class="data-field-left">{{exp.l5Name}}</td>
+                    <td class="data-field-right">{{exp.month1}}</td>
+                    <td class="data-field-right">{{exp.month2}}</td>
+                    <td class="data-field-right">{{exp.month3}}</td>
+                    <td class="data-field-right">{{exp.month4}}</td>
+                    <td class="data-field-right">{{exp.month5}}</td>
+                    <td class="data-field-right">{{exp.month6}}</td>
+                    <td class="data-field-right">{{exp.month7}}</td>
+                    <td class="data-field-right">{{exp.month8}}</td>
+                    <td class="data-field-right">{{exp.month9}}</td>
+                    <td class="data-field-right">{{exp.month10}}</td>
+                    <td class="data-field-right">{{exp.month11}}</td>
+                    <td class="data-field-right">{{exp.month12}}</td>
+                    <td class="data-field-right">{{exp.total}}</td>
+                    <td class="data-field-right">{{exp.accum}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- </body>
+</html> -->
+
+<!-- <container-element [ngSwitch]="switch_expression">    
+    <some-element *ngSwitchCase="match_expression_1">...</some-element>
+    <some-element *ngSwitchCase="match_expression_2">...</some-element>
+    <some-other-element *ngSwitchCase="match_expression_3">...</some-other-element>    
+    <some-element *ngSwitchDefault>...</some-element>
+</container-element> -->
+
+<!-- <div *ngIf="condition; else elseBlock">Content to render when condition is true.</div>
+<ng-template #elseBlock>Content to render when condition is false.</ng-template> -->
+
+<!-- <div *ngIf="condition; then thenBlock else elseBlock"></div>
+<ng-template #thenBlock>Content to render when condition is true.</ng-template>
+<ng-template #elseBlock>Content to render when condition is false.</ng-template> -->
