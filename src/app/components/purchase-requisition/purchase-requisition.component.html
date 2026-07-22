@@ -5,25 +5,25 @@
         <div class="col-sm-2">
             <div class="form-group">
                 <label>P.R #</label>
-                <input formControlName="PONum" class="form-control smallFontSize" />
+                <input formControlName="PRNum" class="form-control smallFontSize" />
             </div>
         </div>
         <div class="col-sm-2">
             <div class="form-group">
                 <label>P.R Date</label>
-                <input type="date" formControlName="PODate" class="form-control smallFontSize" required />
+                <input type="date" formControlName="PRDate" class="form-control smallFontSize" required />
             </div>
         </div>
         <div class="col-sm-2">
             <div class="form-group">
                 <label>P.R Delivery Date</label>
-                <input type="date" formControlName="PODeliveryDate" class="form-control smallFontSize" required />
+                <input type="date" formControlName="PRDeliveryDate" class="form-control smallFontSize" required />
             </div>
         </div>
         <div class="col-sm-2">
             <div class="form-group">
                 <label>P.R Type</label>
-                <select class="form-control smallFontSize" formControlName="POType" onchange="">
+                <select class="form-control smallFontSize" formControlName="PRType" onchange="">
                     <option [selected]="true" value="I" class="dropdown-item">Item</option>
                     <option value="S" class="dropdown-item">Service</option>
                 </select>
@@ -112,7 +112,7 @@
             </ul>
         </div>
         <div class="tab-content mt-2">
-            <div class="tab-pane fade show active" id="home" [style]="tabContenttDisplay" formGroupName="POUDFs">
+            <div class="tab-pane fade show active" id="home" [style]="tabContenttDisplay" formGroupName="PRUDFs">
                 <div class="row mb-2">
                     <div class="col-sm-2" *ngFor="let udf of prUDFs;let i=index;">
                         <div class="form-group" *ngIf="udf.controlType=='TB'">
@@ -311,7 +311,7 @@
                                             aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
-                                        <form formGroupName="PODUDFs">
+                                        <form formGroupName="PRDUDFs">
                                             <div class="row mb-2">
                                                 <div class="col-sm-12" *ngFor="let udf of prdUDFs;">
 
@@ -389,19 +389,19 @@
         <div class="col-sm-4">
             <div class="form-group">
                 <label>Total Amount</label>
-                <input formControlName="TotalPOAmount" class="form-control smallFontSize">
+                <input formControlName="TotalPRAmount" class="form-control smallFontSize">
             </div>
         </div>
         <div class="col-sm-4">
             <div class="form-group">
                 <label>Total Tax Amount</label>
-                <input formControlName="TotalPOTaxAmount" class="form-control smallFontSize">
+                <input formControlName="TotalPRTaxAmount" class="form-control smallFontSize">
             </div>
         </div>
         <div class="col-sm-4">
             <div class="form-group">
                 <label>Total Net Amount</label>
-                <input formControlName="TotalPOAmountWithTax" class="form-control smallFontSize">
+                <input formControlName="TotalPRAmountWithTax" class="form-control smallFontSize">
             </div>
         </div>
         <div class="col-sm-12 mb-2 mt-3">
