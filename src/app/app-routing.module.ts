@@ -70,6 +70,11 @@ const routes: Routes = [
         canActivate: [AuthGuard],
       },
       {
+        path: 'purchaserequisition/:prNo',
+        component: PurchaseRequisitionComponent,
+        canActivate: [AuthGuard],
+      },
+      {
         path: 'purchaseorder/:poNo',
         component: PurchaseOrderComponent,
         canActivate: [AuthGuard],
